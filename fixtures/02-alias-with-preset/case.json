@@ -1,0 +1,28 @@
+{
+  "name": "alias renames the tool; preset-parameter injects channel_id at dispatch time",
+  "spec": "02-tool-transforms.md#alias",
+  "stage": "request",
+  "connection": {
+    "name": "slack",
+    "version": "0.1.0"
+  },
+  "input": {
+    "call": {
+      "name": "send_dm_to_alex",
+      "arguments": {
+        "text": "Build is green."
+      }
+    }
+  },
+  "expected": {
+    "outcome": "dispatch",
+    "dispatchedTo": {
+      "name": "send_message",
+      "arguments": {
+        "text": "Build is green.",
+        "channel_id": "D000000000"
+      }
+    }
+  },
+  "notes": "Two things must happen between agent and upstream: (1) the renamed tool name is rewritten back to the upstream name before dispatch, (2) the presetted channel_id is merged into the arguments. The agent never sent channel_id; the host did."
+}

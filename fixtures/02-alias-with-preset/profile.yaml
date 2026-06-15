@@ -1,0 +1,15 @@
+version: 0.1.0
+matches:
+  name: slack
+
+transforms:
+  - kind: alias
+    target: send_message
+    to: send_dm_to_alex
+    description: Send a direct message to Alex on Slack.
+
+  - kind: preset-parameter
+    target: send_dm_to_alex
+    params:
+      - name: channel_id
+        value: D000000000

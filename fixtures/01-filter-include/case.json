@@ -1,0 +1,26 @@
+{
+  "name": "filter mode: include reduces the agent-facing tool list to the whitelisted set",
+  "spec": "02-tool-transforms.md#filter",
+  "stage": "list",
+  "connection": {
+    "name": "github",
+    "version": "0.1.0"
+  },
+  "input": {
+    "tools": [
+      { "name": "list_issues",       "description": "List issues in a repository.",  "inputSchema": { "type": "object" } },
+      { "name": "get_issue",         "description": "Get one issue by number.",      "inputSchema": { "type": "object" } },
+      { "name": "create_issue",      "description": "File a new issue.",             "inputSchema": { "type": "object" } },
+      { "name": "delete_repository", "description": "Delete a repository.",          "inputSchema": { "type": "object" } },
+      { "name": "get_pull_request",  "description": "Get one pull request.",         "inputSchema": { "type": "object" } }
+    ]
+  },
+  "expected": {
+    "tools": [
+      { "name": "list_issues",      "description": "List issues in a repository.", "inputSchema": { "type": "object" } },
+      { "name": "get_issue",        "description": "Get one issue by number.",     "inputSchema": { "type": "object" } },
+      { "name": "get_pull_request", "description": "Get one pull request.",        "inputSchema": { "type": "object" } }
+    ]
+  },
+  "notes": "The two excluded tools (create_issue, delete_repository) must not appear in the materialised list. A subsequent tools/call referencing them MUST return MethodNotFound; that error path is tested elsewhere."
+}
