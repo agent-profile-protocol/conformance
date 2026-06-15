@@ -1,0 +1,11 @@
+version: 0.1.0
+matches:
+  name: github
+
+transforms:
+  - kind: filter
+    mode: include
+    target:
+      - list_issues
+      - get_issue
+      - get_pull_request

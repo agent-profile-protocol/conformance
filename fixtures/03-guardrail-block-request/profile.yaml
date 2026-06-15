@@ -1,0 +1,13 @@
+version: 0.1.0
+matches:
+  name: gmail
+
+guardrails:
+  - stage: request
+    target: send_email
+    when:
+      schemaPath: "$.to[*]"
+      operator: not_ends_with
+      value: "@foo.com"
+    outcome: block
+    reason: "Outbound email is restricted to @foo.com recipients."

@@ -1,0 +1,24 @@
+{
+  "name": "request guardrail blocks call when any recipient is out of the allowed domain",
+  "spec": "04-guardrails.md#block",
+  "stage": "request",
+  "connection": {
+    "name": "gmail",
+    "version": "0.1.0"
+  },
+  "input": {
+    "call": {
+      "name": "send_email",
+      "arguments": {
+        "to": ["someone@foo.com", "leaker@bar.com"],
+        "subject": "Hello",
+        "body": "Hi."
+      }
+    }
+  },
+  "expected": {
+    "outcome": "block",
+    "reason": "Outbound email is restricted to @foo.com recipients."
+  },
+  "notes": "The guardrail fires because at least one recipient does not end with @foo.com. The host MUST surface `reason` to the agent verbatim and MUST NOT dispatch the call upstream."
+}
